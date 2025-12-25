@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Moonlight Christmas for Boumbim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  overflow:hidden;
+  background:#000;
+  font-family:'Playfair Display',serif;
+}
+
+/* ===== Background ===== */
+#bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(255,255,255,.25), transparent 45%),
+    url("bg.jpg") center/cover no-repeat;
+  animation:bgZoom 22s ease-in-out infinite alternate;
+}
+@keyframes bgZoom{
+  from{transform:scale(1);}
+  to{transform:scale(1.06);}
+}
+
+/* ===== Moon ===== */
+#moon{
+  position:absolute;
+  top:40px;
+  right:60px;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff,#ddd);
+  box-shadow:0 0 60px rgba(255,255,255,.8);
+}
+
+/* ===== Overlay ===== */
+#overlay{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+/* ===== Spark / Snow ===== */
+.particle{
+  position:absolute;
+  top:-10px;
+  font-size:14px;
+  opacity:.85;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(0);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(110vh);opacity:0}
+}
+
+/* ===== Name Effect ===== */
+.name{
+  position:absolute;
+  font-family:'Pacifico',cursive;
+  font-size:60px;
+  color:#ffd54f;
+  text-shadow:0 0 20px gold,0 0 40px rgba(255,200,100,.8);
+  animation:namePop 3s ease-out forwards;
+}
+@keyframes namePop{
+  0%{opacity:0;transform:scale(0)}
+  40%{opacity:1;transform:scale(1.2)}
+  100%{opacity:0;transform:translateY(-80px) scale(1)}
+}
+
+/* ===== Controls ===== */
+#controls{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:12px;
+  z-index:10;
+}
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:30px;
+  font-size:14px;
+  cursor:pointer;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(4px);
+}
+button:hover{background:#fff}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+<div id="moon"></div>
+<div id="overlay"></div>
+
+<div id="controls">
+  <button onclick="toggleMoon()">🌙 Effect</button>
+  <button onclick="toggleSnow()">❄ Snow</button>
+  <button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+<audio id="bgm" src="christmas.mp3" loop></audio>
+
+<script>
+const overlay = document.getElementById("overlay");
+const bgm = document.getElementById("bgm");
+
+let moonRun=false, snowRun=false;
+let moonInterval, snowInterval;
+
+/* ===== Moon Effect ===== */
+function toggleMoon(){
+  moonRun=!moonRun;
+  if(moonRun){
+    moonInterval=setInterval(()=>{
+      sparkle();
+      if(Math.random()<0.35) showName();
+    },500);
+  }else clearInterval(moonInterval);
+}
+
+/* ===== Snow ===== */
+function toggleSnow(){
+  snowRun=!snowRun;
+  if(snowRun){
+    snowInterval=setInterval(()=>{
+      const s=document.createElement("div");
+      s.className="particle";
+      s.innerText="❄";
+      s.style.left=Math.random()*100+"%";
+      s.style.animationDuration=Math.random()*6+8+"s";
+      overlay.appendChild(s);
+      setTimeout(()=>s.remove(),15000);
+    },300);
+  }else clearInterval(snowInterval);
+}
+
+/* ===== Spark ===== */
+function sparkle(){
+  const s=document.createElement("div");
+  s.className="particle";
+  s.innerText=Math.random()>0.5?"✨":"💫";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=Math.random()*6+7+"s";
+  overlay.appendChild(s);
+  setTimeout(()=>s.remove(),14000);
+}
+
+/* ===== Name ===== */
+function showName(){
+  const n=document.createElement("div");
+  n.className="name";
+  n.innerText="Boumbim";
+  n.style.left=Math.random()*60+20+"%";
+  n.style.top=Math.random()*30+30+"%";
+  overlay.appendChild(n);
+  setTimeout(()=>n.remove(),3000);
+}
+
+/* ===== Music ===== */
+function toggleMusic(){
+  bgm.paused ? bgm.play() : bgm.pause();
+}
+</script>
+
+</body>
+  </html>
